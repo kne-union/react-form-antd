@@ -38,6 +38,7 @@ npm i --save @kne/react-form-antd
 - Input / Input.Password - 文本输入框
 - InputNumber - 数字输入框
 - TextArea - 多行文本
+- TagInput - 标签输入（回车 / 空格添加）
 
 **选择器**
 - Select - 下拉选择器
@@ -296,6 +297,72 @@ const InputExample = () => {
 };
 
 render(<InputExample />);
+
+```
+
+- TagInput 标签输入
+- 在输入框中通过回车或空格添加标签，支持自定义分隔符与候选项
+- _ReactFormAntd(@kne/current-lib_react-form-antd),(@kne/current-lib_react-form-antd/dist/index.css),antd(antd)
+
+```jsx
+const {TagInput, SubmitButton} = _ReactFormAntd;
+const {default: Form} = _ReactFormAntd;
+const {Flex, Card, Space} = antd;
+const {useState} = React;
+
+const TagInputExample = () => {
+    const [formData, setFormData] = useState(null);
+
+    return (
+        <Flex vertical gap={24}>
+            <Card title="TagInput 标签输入" size="small">
+                <Form
+                    data={{
+                        skills: ['React', 'TypeScript'],
+                        keywords: []
+                    }}
+                    onSubmit={setFormData}
+                >
+                    <Flex vertical gap={16}>
+                        <TagInput
+                            name="skills"
+                            label="技能标签"
+                            rule="REQ"
+                            placeholder="输入后按回车或空格添加"
+                        />
+                        <TagInput
+                            name="keywords"
+                            label="关键词"
+                            placeholder="支持空格 / 回车分词"
+                            tokenSeparators={[' ', ',']}
+                        />
+                        <TagInput
+                            name="cities"
+                            label="城市（带候选项）"
+                            placeholder="可选择或直接输入"
+                            options={[
+                                {value: '北京', label: '北京'},
+                                {value: '上海', label: '上海'},
+                                {value: '深圳', label: '深圳'}
+                            ]}
+                        />
+                        <Space>
+                            <SubmitButton>提交</SubmitButton>
+                        </Space>
+                    </Flex>
+                </Form>
+            </Card>
+
+            {formData && (
+                <Card title="表单数据" size="small">
+                    <pre style={{background: '#f5f5f5', padding: 12, borderRadius: 4}}>{JSON.stringify(formData, null, 2)}</pre>
+                </Card>
+            )}
+        </Flex>
+    );
+};
+
+render(<TagInputExample />);
 
 ```
 
@@ -1483,6 +1550,30 @@ render(<MobileExample/>);
 | mode         | `'multiple' \| 'tags'` | -       | 模式                      |
 | showSearch   | `boolean`              | `false` | 是否可搜索                   |
 | filterOption | `function`             | -       | 搜索过滤函数                  |
+
+---
+
+#### TagInput 标签输入
+
+在输入框中通过 **回车** 或 **空格** 将当前文本加入标签。基于 antd `Select` 的 `mode="tags"`；字段值为 `string[]`。
+
+##### 属性
+
+| 属性              | 类型        | 默认值      | 描述 |
+|-----------------|-----------|----------|------|
+| name            | `string`  | -        | 字段名称（必填） |
+| label           | `string`  | -        | 字段标签 |
+| rule            | `string`  | -        | 校验规则 |
+| placeholder     | `string`  | -        | 占位文本 |
+| tokenSeparators | `string[]` | `[' ']` | 分词分隔符；默认空格，可追加 `,` 等 |
+| options         | `array`   | -        | 可选候选项；传入后允许展开下拉选择 |
+| disabled        | `boolean` | `false`  | 是否禁用 |
+
+无 `options` / `children` 时默认不展开下拉（`open={false}`），更接近纯输入框。
+
+```jsx
+<TagInput name="skills" label="技能" rule="REQ" placeholder="回车或空格添加" />
+```
 
 ---
 
