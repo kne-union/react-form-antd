@@ -56,6 +56,24 @@
       ]
     },
     {
+      "title": "TagInput 标签输入",
+      "description": "在输入框中通过回车或空格添加标签，支持自定义分隔符与候选项",
+      "code": "./tag-input.js",
+      "scope": [
+        {
+          "name": "_ReactFormAntd",
+          "packageName": "@kne/current-lib_react-form-antd"
+        },
+        {
+          "packageName": "@kne/current-lib_react-form-antd/dist/index.css"
+        },
+        {
+          "name": "antd",
+          "packageName": "antd"
+        }
+      ]
+    },
+    {
       "title": "选择器组件",
       "description": "展示Select、TreeSelect、Cascader组件的使用方法",
       "code": "./select.js",

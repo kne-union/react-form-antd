@@ -18,6 +18,7 @@
 - Input / Input.Password - 文本输入框
 - InputNumber - 数字输入框
 - TextArea - 多行文本
+- TagInput - 标签输入（回车 / 空格添加）
 
 **选择器**
 - Select - 下拉选择器

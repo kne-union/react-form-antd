@@ -89,6 +89,30 @@
 
 ---
 
+### TagInput 标签输入
+
+在输入框中通过 **回车** 或 **空格** 将当前文本加入标签。基于 antd `Select` 的 `mode="tags"`；字段值为 `string[]`。
+
+#### 属性
+
+| 属性              | 类型        | 默认值      | 描述 |
+|-----------------|-----------|----------|------|
+| name            | `string`  | -        | 字段名称（必填） |
+| label           | `string`  | -        | 字段标签 |
+| rule            | `string`  | -        | 校验规则 |
+| placeholder     | `string`  | -        | 占位文本 |
+| tokenSeparators | `string[]` | `[' ']` | 分词分隔符；默认空格，可追加 `,` 等 |
+| options         | `array`   | -        | 可选候选项；传入后允许展开下拉选择 |
+| disabled        | `boolean` | `false`  | 是否禁用 |
+
+无 `options` / `children` 时默认不展开下拉（`open={false}`），更接近纯输入框。
+
+```jsx
+<TagInput name="skills" label="技能" rule="REQ" placeholder="回车或空格添加" />
+```
+
+---
+
 ### TreeSelect 树选择
 
 #### 属性
