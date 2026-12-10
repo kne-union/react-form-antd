@@ -16,6 +16,7 @@ import Checkbox from './fields/Checkbox';
 import Cascader from './fields/Cascader';
 import Rate from './fields/Rate';
 import Slider from './fields/Slider';
+import TagInput from './fields/TagInput';
 
 export * from './Form';
 export default Form;
@@ -42,7 +43,8 @@ export {
     Checkbox,
     Cascader,
     Rate,
-    Slider
+    Slider,
+    TagInput
 };
 
 export const fields = {
@@ -62,5 +64,6 @@ export const fields = {
     Checkbox,
     Cascader,
     Rate,
-    Slider
+    Slider,
+    TagInput
 };
