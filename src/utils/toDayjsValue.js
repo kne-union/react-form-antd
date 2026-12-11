@@ -35,6 +35,9 @@ const toDayjsValue = (value, format) => {
 /**
  * Date-only pickers should emit start of the selected unit (e.g. day at 00:00:00),
  * not "selected date + current clock time".
+ * Keep the same dayjs reference when already at the unit boundary — antd 6
+ * controlled pickers call onChange on open/sync; a new startOf() object each
+ * render causes Maximum update depth exceeded.
  */
 export const startOfByPicker = (value, picker = 'date') => {
   if (!value || !dayjs.isDayjs(value) || !value.isValid()) {
@@ -50,12 +53,20 @@ export const startOfByPicker = (value, picker = 'date') => {
           : picker === 'year'
             ? 'year'
             : 'day';
-  return value.startOf(unit);
+  const next = value.startOf(unit);
+  if (value.valueOf() === next.valueOf()) {
+    return value;
+  }
+  return next;
 };
 
 export const normalizeDateValue = (value, picker = 'date') => {
   if (Array.isArray(value)) {
-    return value.map((item) => startOfByPicker(item, picker));
+    const next = value.map((item) => startOfByPicker(item, picker));
+    if (next.length === value.length && next.every((item, index) => item === value[index])) {
+      return value;
+    }
+    return next;
   }
   return startOfByPicker(value, picker);
 };

@@ -15,18 +15,25 @@ const withDayjsValue = (WrappedComponent, options = {}) => {
       const shouldStripTime = stripTime && !showTime;
 
       const mergedValue = useMemo(() => {
-        if (value === undefined) {
+        // antd 6 controlled empty is undefined; null would re-enter sync/onChange
+        if (value == null || value === '') {
           return undefined;
         }
         const next = toDayjsValue(value, format);
+        if (next == null || (Array.isArray(next) && next.every((item) => item == null))) {
+          return undefined;
+        }
         return shouldStripTime ? normalizeDateValue(next, mergedPicker) : next;
       }, [value, format, shouldStripTime, mergedPicker]);
 
       const mergedDefaultValue = useMemo(() => {
-        if (defaultValue === undefined) {
+        if (defaultValue == null || defaultValue === '') {
           return undefined;
         }
         const next = toDayjsValue(defaultValue, format);
+        if (next == null || (Array.isArray(next) && next.every((item) => item == null))) {
+          return undefined;
+        }
         return shouldStripTime ? normalizeDateValue(next, mergedPicker) : next;
       }, [defaultValue, format, shouldStripTime, mergedPicker]);
 
